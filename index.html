@@ -20,14 +20,24 @@
   </div>
 
   <main id="museum" class="hidden">
-    <h2 id="title">VMP HUB ON TOP</h2>
+    <header class="sitehead">
+      <div class="brandmark" aria-hidden="true">V</div>
+      <div class="brandcopy"><p class="eyebrow">VMP AUDIO NETWORK</p><h2 id="title">VMP HUB ON TOP</h2></div>
+      <div class="statusmark"><span></span> PURPLE FREQUENCY</div>
+    </header>
     <section id="view-explore" class="view">
-      <div class="toolbar">
-        <input id="search" type="text" placeholder="Search sounds">
-        <button id="newsbtn">What's new</button>
+      <div class="explore-head">
+        <div><p class="eyebrow">TUNE IN</p><h1>Sound library</h1></div>
+        <div class="toolbar">
+          <input id="search" type="text" placeholder="Search sounds">
+          <button id="newsbtn">What's new</button>
+        </div>
       </div>
-      <div id="featured"></div>
-      <div id="topplayed"></div>
+      <div class="spotlight-grid">
+        <div class="spotlight"><div class="section-label">ON ROTATION</div><div id="featured"></div></div>
+        <div class="chartbox"><div class="section-label">COMMUNITY PICKS</div><div id="topplayed"></div></div>
+      </div>
+      <div class="library-head"><div><p class="eyebrow">THE COLLECTION</p><h2>All sounds</h2></div><span class="collection-mark">01 / VMP</span></div>
       <div id="gallery"></div>
     </section>
     <section id="view-liked" class="view hidden"><div id="liked"></div></section>
@@ -94,9 +104,11 @@
   </aside>
 
   <nav id="dock" class="hidden">
-    <button data-view="explore" class="dockbtn active">Explore</button><button data-view="liked" class="dockbtn">Liked</button>
-    <button data-view="playlists" class="dockbtn">Playlists</button><button data-view="credits" class="dockbtn">Info</button>
-    <button id="eqbtn" class="dockbtn">Admin</button><button id="ownerbtn" class="dockbtn">Owner</button><button id="vmpbtn" class="dockbtn">VMP</button>
+    <div class="navcaption">LISTEN</div>
+    <button data-view="explore" class="dockbtn active"><span class="nav-icon">01</span>Explore</button><button data-view="liked" class="dockbtn"><span class="nav-icon">02</span>Liked</button>
+    <button data-view="playlists" class="dockbtn"><span class="nav-icon">03</span>Playlists</button><button data-view="credits" class="dockbtn"><span class="nav-icon">04</span>Info</button>
+    <div class="navcaption navcaption-tools">TOOLS</div>
+    <button id="eqbtn" class="dockbtn"><span class="nav-icon">EQ</span>Admin</button><button id="ownerbtn" class="dockbtn"><span class="nav-icon">◆</span>Owner</button><button id="vmpbtn" class="dockbtn"><span class="nav-icon">UP</span>Upload</button>
   </nav>
 
   <script src="cloud-config.js"></script>
