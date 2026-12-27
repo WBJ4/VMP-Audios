@@ -1,6 +1,7 @@
 name: Deploy VMP audios
 
 on:
+  workflow_dispatch:
   push:
     branches: [main]
 
