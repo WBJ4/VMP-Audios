@@ -456,7 +456,7 @@ $('glogin').onclick = async () => {
     gToken = (await res.json()).access_token; gShow(); gSay('Unlocked');
   } catch (e) { gSay('Could not connect'); }
 };
-const DISCORD_INVITE = '';
+const DISCORD_INVITE = 'https://discord.gg/ShTPRQhSDW';
 $('discordbtn').onclick = () => {
   const b = $('discordbtn');
   b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
