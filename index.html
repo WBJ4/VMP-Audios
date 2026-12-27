@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VMP audios</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="app.webmanifest">
+  <link rel="icon" href="vmp-icon.png">
+</head>
+<body>
+  <div class="bg"></div>
+  <div class="vmp">VMP</div>
+
+  <div id="intro">
+    <h1>VMP audios (V 1.0.0)</h1>
+    <button id="enter">Enter</button>
+  </div>
+
+  <main id="museum" class="hidden">
+    <h2 id="title">VMP HUB ON TOP</h2>
+    <section id="view-explore" class="view">
+      <div class="toolbar">
+        <input id="search" type="text" placeholder="Search sounds">
+        <button id="newsbtn">What's new</button>
+      </div>
+      <div id="featured"></div>
+      <div id="topplayed"></div>
+      <div id="gallery"></div>
+    </section>
+    <section id="view-liked" class="view hidden"><div id="liked"></div></section>
+    <section id="view-playlists" class="view hidden">
+      <div class="toolbar"><input id="plname" placeholder="New playlist name"><button id="plmake" class="pill">Create</button></div>
+      <div id="playlists"></div>
+    </section>
+    <section id="view-song" class="view hidden"><div id="songpage"></div></section>
+    <section id="view-owner" class="view hidden">
+      <div class="adminpage">
+        <h3>Owner rules</h3>
+        <ol><li>Never share the owner code.</li><li>Only show a code when nobody is watching your screen.</li><li>Reset views only when you mean to. It locks everyone's panels.</li><li>Check new sounds and lyrics before you share the site.</li></ol>
+        <h3>Views</h3><button id="resetviews2">Reset to zero</button>
+      </div>
+    </section>
+    <section id="view-admin" class="view hidden">
+      <div class="adminpage">
+        <h3>Admin rules</h3>
+        <ol><li>Don't share the admin password.</li><li>Ask before changing the featured audio.</li><li>Don't repost downloads or say you made them.</li></ol>
+        <h3>Featured audio</h3><select id="featpick"></select><button id="featset">Set featured</button>
+        <h3>Downloads</h3><div id="dllist"></div>
+      </div>
+    </section>
+    <section id="view-credits" class="view hidden">
+      <div class="credits">
+        <h3>Info</h3><p>Owner: Mystic</p><p>Views: <span id="views">...</span></p>
+        <button id="discordbtn" aria-label="Join our Discord">&#128172;</button><p>Join our Discord</p>
+      </div>
+    </section>
+    <footer id="foot">We are not affiliated with or endorsed by Google, the Google Play Store, or any professional company.</footer>
+  </main>
+
+  <aside id="panel" class="hidden">
+    <div id="lock" class="panelrow"><input id="pw" type="password" placeholder="Admin password"><button id="pwgo" class="pill">Unlock</button></div>
+    <div id="adminbox" class="hidden">
+      <div class="panelrow"><label>Volume</label><input id="vol" type="range" min="0" max="1" step="0.01" value="1"></div>
+      <div class="panelrow"><label>Bass</label><input id="bass" type="range" min="-12" max="12" step="1" value="0"></div>
+      <div class="panelrow"><label>Reverb</label><input id="reverb" type="range" min="0" max="1" step="0.05" value="0"></div>
+      <button id="admintab" data-view="admin" class="pill hidden">Rules and downloads</button>
+    </div>
+  </aside>
+
+  <aside id="ownerpanel" class="hidden">
+    <div id="olock" class="panelrow"><input id="opw" type="password" placeholder="Owner code"><button id="opwgo" class="pill">Unlock</button></div>
+    <div id="ownerbox" class="hidden">
+      <div class="panelrow"><label>Views</label><button id="resetviews">Reset to zero</button></div>
+      <div class="panelrow"><label>Admin</label><button id="showadmin" class="spoiler">Tap to show</button></div>
+      <div class="panelrow"><label>Owner</label><button id="showowner" class="spoiler">Tap to show</button></div>
+      <button id="ownertab" data-view="owner" class="pill">Owner rules</button>
+    </div>
+  </aside>
+
+  <div id="mini" class="hidden">
+    <span id="mininame"></span><button id="miniprev">&#9198;</button><button id="miniplay">&#9654;</button><button id="mininext">&#9197;</button>
+  </div>
+  <div id="news" class="hidden">
+    <h3>What's new in V 1.0.0</h3><ul><li>VMP audios is here</li><li>Midnight purple theme</li></ul><button id="newsclose">Close</button>
+  </div>
+
+  <aside id="vmppanel" class="hidden">
+    <div id="glock"><input id="gemail" type="email" placeholder="Email"><input id="gpass" type="password" placeholder="Password"><button id="glogin">Unlock</button></div>
+    <div id="gbox" class="hidden"><input id="gfile" type="file" accept=".wav,.mp3,.ogg,audio/*"><button id="gupload">Upload</button><button id="gout">Lock</button><div id="glist"></div></div>
+    <div id="gmsg"></div>
+  </aside>
+
+  <nav id="dock" class="hidden">
+    <button data-view="explore" class="dockbtn active">Explore</button><button data-view="liked" class="dockbtn">Liked</button>
+    <button data-view="playlists" class="dockbtn">Playlists</button><button data-view="credits" class="dockbtn">Info</button>
+    <button id="eqbtn" class="dockbtn">Admin</button><button id="ownerbtn" class="dockbtn">Owner</button><button id="vmpbtn" class="dockbtn">VMP</button>
+  </nav>
+
+  <script src="cloud-config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

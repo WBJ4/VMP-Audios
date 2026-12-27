@@ -1,0 +1,51 @@
+name: Deploy VMP audios
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - id: need
+        run: python3 scripts/make-lyrics.py --check >> "$GITHUB_OUTPUT"
+      - if: steps.need.outputs.missing == 'true'
+        continue-on-error: true
+        run: |
+          python3 -m venv /tmp/lyrics
+          /tmp/lyrics/bin/pip install faster-whisper
+          /tmp/lyrics/bin/python scripts/make-lyrics.py
+      - name: Save new lyrics
+        run: |
+          git config user.name "lyrics robot"
+          git config user.email "actions@users.noreply.github.com"
+          git add 'audio/*.txt' || true
+          if ! git diff --cached --quiet; then
+            git commit -m "Add lyrics"
+            git pull --rebase && git push || git rebase --abort || true
+          fi
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scripts/build-manifest.js
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - uses: actions/deploy-pages@v4
