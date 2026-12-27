@@ -353,8 +353,8 @@ $('plmake').onclick = () => {
   playlists.push({ name: n, pic: '', songs: [] }); save('playlists', playlists); $('plname').value = ''; renderPlaylists();
 };
 
-const ADMIN_PASSWORD = 'VMPAYB9QG2';
-const OWNER_PASSWORD = 'VMP-OWNER-7392';
+const ADMIN_PASSWORD = 'VMP132';
+const OWNER_PASSWORD = 'MYSTIC1456';
 function showPanels() {
   const admin = sessionStorage.getItem('vmp-admin') === '1', owner = sessionStorage.getItem('vmp-owner') === '1';
   $('lock').classList.toggle('hidden', admin); $('adminbox').classList.toggle('hidden', !admin);
