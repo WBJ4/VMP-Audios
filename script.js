@@ -412,12 +412,24 @@ function gList() {
   allFiles.filter(f => cloudFiles.has(f)).forEach(f => {
     const row = document.createElement('div'); row.className = 'grow';
     const text = document.createElement('span'); text.textContent = nameOf(f);
+    const feature = document.createElement('button'); feature.textContent = 'Feature';
+    feature.onclick = async () => {
+      gSay('Setting featured...');
+      feature.disabled = true;
+      try {
+        await setFeaturedFile(f);
+        gSay('Featured');
+      } catch (e) {
+        gSay('Could not feature sound');
+      }
+      feature.disabled = false;
+    };
     const del = document.createElement('button'); del.textContent = 'Delete';
     del.onclick = () => {
       if (del.textContent === 'Delete') { del.textContent = 'Sure?'; setTimeout(() => del.textContent = 'Delete', 3000); return; }
       gDelete(f);
     };
-    row.append(text, del); box.appendChild(row);
+    row.append(text, feature, del); box.appendChild(row);
   });
   if (!box.children.length) box.textContent = 'No uploads yet';
 }
@@ -582,6 +594,12 @@ function welcome() {
 }
 
 const soundId = name => [...name].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 1000000007, 7);
+async function setFeaturedFile(file) {
+  const round = await countCall('hit', 'featround');
+  const res = await fetch('https://abacus.jasoncameron.dev/create/vmp-audios-ab20c3/feat-' + round + '?initializer=' + (file ? soundId(file) : 0));
+  if (!res.ok) throw new Error(res.status);
+  await showFeatured();
+}
 async function showFeatured() {
   const box = $('featured'); if (!box) return;
   try {
@@ -612,10 +630,7 @@ if ($('admintab')) {
     const btn = $('featset'), file = $('featpick').value;
     btn.textContent = 'Saving...';
     try {
-      const round = await countCall('hit', 'featround');
-      const res = await fetch('https://abacus.jasoncameron.dev/create/vmp-audios-ab20c3/feat-' + round + '?initializer=' + (file ? soundId(file) : 0));
-      if (!res.ok) throw new Error(res.status);
-      await showFeatured();
+      await setFeaturedFile(file);
       btn.textContent = 'Saved!';
     } catch (e) { btn.textContent = 'Failed, try again'; }
   };
